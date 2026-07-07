@@ -1,0 +1,23 @@
+{
+  "_comment": "Known attack DNA signatures. Each maps a packet profile to its DNA segments and danger band. The Living Core (js/engine.js) sequences live packets against this vocabulary.",
+  "segment_vocabulary": {
+    "INT-": "internal origin", "EXT-": "external origin", "NEW-IP-": "never-seen source",
+    "HIGH-FREQ-": "100+ packets/min", "THREAT-IP-": "known malicious range",
+    "SSH-": "port 22 probe", "WEB-": "port 80/443", "HIGH-PORT-": "ephemeral >10000",
+    "SCAN-SEQ-": "sequential port scan", "RAPID-PORT-": "rapid multi-port",
+    "NULL-PAY-": "empty payload", "LARGE-PAY-": "oversized payload", "REP-PAY-": "repeated payload",
+    "SQL-INJ-": "SQL keywords detected", "CMD-INJ-": "shell commands detected",
+    "BOT-TIME-": "regular bot interval", "BURST-": "burst pattern", "HUMAN-TIME-": "human cadence",
+    "HALF-OPEN-": "SYN without ACK", "RST-FLOOD-": "RST flood", "FIN-SCAN-": "FIN scan", "XMAS-": "FIN+URG+PSH"
+  },
+  "signatures": [
+    { "attack_id": "BSX-0001", "attack_type": "port_scan",     "danger_level": [4,6],  "dna": ["EXT-","SCAN-SEQ-","HALF-OPEN-","BOT-TIME-"] },
+    { "attack_id": "BSX-0002", "attack_type": "brute_force",   "danger_level": [5,7],  "dna": ["EXT-","SSH-","RAPID-PORT-","BOT-TIME-"] },
+    { "attack_id": "BSX-0003", "attack_type": "ddos",          "danger_level": [7,9],  "dna": ["EXT-","HIGH-FREQ-","BURST-","RST-FLOOD-"] },
+    { "attack_id": "BSX-0004", "attack_type": "sql_injection", "danger_level": [6,8],  "dna": ["EXT-","WEB-","SQL-INJ-","HUMAN-TIME-"] },
+    { "attack_id": "BSX-0005", "attack_type": "cmd_injection", "danger_level": [7,9],  "dna": ["EXT-","WEB-","CMD-INJ-","LARGE-PAY-"] },
+    { "attack_id": "BSX-0006", "attack_type": "xmas_scan",     "danger_level": [3,5],  "dna": ["EXT-","XMAS-","FIN-SCAN-","NULL-PAY-"] },
+    { "attack_id": "BSX-0007", "attack_type": "zero_day",      "danger_level": [8,10], "dna": ["EXT-","NEW-IP-","HIGH-PORT-","REP-PAY-"] },
+    { "attack_id": "BSX-0008", "attack_type": "apt",           "danger_level": [9,10], "dna": ["EXT-","THREAT-IP-","CMD-INJ-","BURST-"] }
+  ]
+}

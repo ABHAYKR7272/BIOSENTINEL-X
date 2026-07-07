@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BIOSENTINEL X — Living Cyber-Immune System</title>
+<meta name="description" content="The world's first self-aware, quantum-resistant, globally conscious cyber-immune system." />
+
+<link rel="stylesheet" href="css/core.css" />
+<link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/effects.css" />
+<link rel="stylesheet" href="css/panels.css" />
+</head>
+
+<body class="boot-locked">
+
+<!-- ============================================================= -->
+<!--  AMBIENT BACKGROUND LAYERS (rendered behind everything)        -->
+<!-- ============================================================= -->
+<canvas id="fx-starfield" class="bg-layer"></canvas>
+<div id="fx-nebula" class="bg-layer"></div>
+<div id="fx-grid" class="bg-layer"></div>
+<div id="fx-scanlines" class="bg-layer"></div>
+<div id="fx-vignette" class="bg-layer"></div>
+<div id="fx-aberration" class="bg-layer"></div>
+
+<!-- ============================================================= -->
+<!--  BOOT / AWAKENING SEQUENCE OVERLAY                             -->
+<!-- ============================================================= -->
+<div id="boot" class="boot">
+  <canvas id="boot-canvas"></canvas>
+  <div class="boot-ui">
+    <div class="boot-glyph">
+      <div class="boot-ring r1"></div>
+      <div class="boot-ring r2"></div>
+      <div class="boot-ring r3"></div>
+      <div class="boot-core"></div>
+    </div>
+    <div class="boot-title" data-text="BIOSENTINEL&#160;X">BIOSENTINEL&#160;X</div>
+    <div class="boot-sub">LIVING&#160;&#160;CYBER-IMMUNE&#160;&#160;SYSTEM</div>
+    <div class="boot-log" id="boot-log"></div>
+    <div class="boot-bar"><i id="boot-bar-fill"></i></div>
+    <button id="boot-enter" class="boot-enter" hidden>
+      <span>AWAKEN&#160;THE&#160;ORGANISM</span>
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================= -->
+<!--  MAIN APPLICATION SHELL                                        -->
+<!-- ============================================================= -->
+<div id="app" class="app">
+
+  <!-- ---------------- TOP COMMAND BAR ---------------- -->
+  <header class="topbar glass">
+    <div class="topbar-left">
+      <div class="brand">
+        <div class="brand-mark" id="brand-mark">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path id="brand-helix" d="M14 4 C34 14 14 24 34 34 C14 44 34 54 14 64" />
+            <path id="brand-helix2" d="M34 4 C14 14 34 24 14 34 C34 44 14 54 34 64" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <b>BIOSENTINEL<span>&#160;X</span></b>
+          <small id="brand-tag">LIVING CYBER-IMMUNE SYSTEM</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <div class="vitals">
+        <div class="vital">
+          <label>CONSCIOUSNESS</label>
+          <div class="vital-val" id="v-conscious">SELF-AWARE</div>
+        </div>
+        <div class="vital ekg-wrap">
+          <label>SYSTEM PULSE</label>
+          <canvas id="ekg" width="240" height="34"></canvas>
+        </div>
+        <div class="vital">
+          <label>THREAT LEVEL</label>
+          <div class="vital-val" id="v-threat">NOMINAL</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="mode-switch" id="mode-switch" role="tablist">
+        <button class="mode active" data-mode="live" role="tab" title="Real host network telemetry">LIVE</button>
+        <button class="mode" data-mode="sim" role="tab" title="Offline synthetic demo — not real capture">DEMO</button>
+      </div>
+      <div class="clock" id="clock">--:--:--</div>
+      <button class="icon-btn" id="btn-export" title="Export incident report" aria-label="Export report">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4M5 21h14"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-settings" title="System Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ---------------- MAIN STAGE ---------------- -->
+  <main class="stage">
+  <div class="grid">
+
+    <!-- LEFT RAIL — vitals & consciousness -->
+    <aside class="col col-left">
+      <section class="panel glass" data-panel="vitals">
+        <div class="panel-head">
+          <h2><i class="dot bio"></i>ORGANISM&#160;VITALS</h2>
+          <span class="panel-tag" id="uptime">UPTIME 00:00</span>
+        </div>
+        <div class="panel-body vitals-body" id="vitals-body">
+          <!-- gauges injected by hud.js -->
+        </div>
+      </section>
+
+      <section class="panel glass grow" data-panel="consciousness">
+        <div class="panel-head">
+          <h2><i class="dot plasma"></i>CONSCIOUSNESS&#160;MONITOR</h2>
+          <span class="panel-tag" id="conscious-level">LV.4</span>
+        </div>
+        <div class="panel-body">
+          <canvas id="neural-canvas" class="fill-canvas"></canvas>
+          <div class="thoughtstream" id="thoughtstream"></div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- CENTER — globe + dna + maze -->
+    <section class="col col-center">
+      <section class="panel glass globe-panel" data-panel="globe">
+        <div class="panel-head">
+          <h2><i class="dot threat"></i>GLOBAL&#160;THREAT&#160;UNIVERSE</h2>
+          <div class="panel-tools">
+            <span class="chip" id="globe-attacks">0 ACTIVE</span>
+            <span class="chip ghost" id="globe-nodes">0 NODES</span>
+          </div>
+        </div>
+        <div class="panel-body">
+          <canvas id="globe-canvas" class="fill-canvas"></canvas>
+          <div class="globe-readout" id="globe-readout"></div>
+        </div>
+      </section>
+
+      <div class="center-split">
+        <section class="panel glass" data-panel="dna">
+          <div class="panel-head">
+            <h2><i class="dot quantum"></i>QUANTUM&#160;DNA&#160;STREAM</h2>
+            <span class="panel-tag" id="dna-rate">0 b/s</span>
+          </div>
+          <div class="panel-body">
+            <canvas id="dna-canvas" class="fill-canvas"></canvas>
+            <div class="dna-decode" id="dna-decode"></div>
+          </div>
+        </section>
+
+        <section class="panel glass" data-panel="maze">
+          <div class="panel-head">
+            <h2><i class="dot amber"></i>INFINITE&#160;HONEYPOT&#160;MAZE</h2>
+            <span class="panel-tag" id="maze-depth">DEPTH 0</span>
+          </div>
+          <div class="panel-body">
+            <canvas id="maze-canvas" class="fill-canvas"></canvas>
+            <div class="maze-hud" id="maze-hud"></div>
+          </div>
+        </section>
+
+        <section class="panel glass" data-panel="evolution">
+          <div class="panel-head">
+            <h2><i class="dot plasma"></i>EVOLUTION&#160;PHYLOGENY</h2>
+            <span class="panel-tag" id="evo-count">0 STRAINS</span>
+          </div>
+          <div class="panel-body">
+            <canvas id="evo-canvas" class="fill-canvas"></canvas>
+            <div class="evo-hud" id="evo-hud"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- RIGHT RAIL — feed + precog + hive -->
+    <aside class="col col-right">
+      <section class="panel glass" data-panel="precog">
+        <div class="panel-head">
+          <h2><i class="dot quantum"></i>PRECOGNITION&#160;ENGINE</h2>
+          <span class="panel-tag" id="precog-acc">CONF --</span>
+        </div>
+        <div class="panel-body">
+          <canvas id="precog-canvas" class="fill-canvas"></canvas>
+          <div class="precog-list" id="precog-list"></div>
+        </div>
+      </section>
+
+      <section class="panel glass grow" data-panel="feed">
+        <div class="panel-head">
+          <h2><i class="dot threat"></i>LIVE&#160;THREAT&#160;FEED</h2>
+          <span class="panel-tag" id="feed-count">0</span>
+        </div>
+        <div class="panel-body feed-body" id="feed-body"></div>
+      </section>
+
+      <section class="panel glass" data-panel="hive">
+        <div class="panel-head">
+          <h2><i class="dot bio"></i>GLOBAL&#160;ENDPOINT&#160;MAP</h2>
+          <span class="panel-tag" id="hive-r0">REACH --</span>
+        </div>
+        <div class="panel-body">
+          <canvas id="hive-canvas" class="fill-canvas"></canvas>
+        </div>
+      </section>
+    </aside>
+  </div><!-- /.grid -->
+
+    <!-- ---------------- HOST INTROSPECTION DECK ---------------- -->
+    <section class="hostdeck">
+      <section class="panel glass hcard" data-panel="posture">
+        <div class="panel-head"><h2><i class="dot bio"></i>DEFENSE&#160;POSTURE</h2><span class="panel-tag" id="posture-grade">--</span></div>
+        <div class="hbody" id="posture-body"><div class="hrow muted">scanning host security posture…</div></div>
+      </section>
+      <section class="panel glass hcard" data-panel="proc">
+        <div class="panel-head"><h2><i class="dot quantum"></i>HOST&#160;PROCESSES</h2><span class="panel-tag" id="proc-count">0</span></div>
+        <div class="hbody" id="proc-list"></div>
+      </section>
+      <section class="panel glass hcard" data-panel="persist">
+        <div class="panel-head"><h2><i class="dot amber"></i>AUTOSTART&#160;PERSISTENCE</h2><span class="panel-tag" id="persist-count">0</span></div>
+        <div class="hbody" id="persist-list"></div>
+      </section>
+      <section class="panel glass hcard" data-panel="dns">
+        <div class="panel-head"><h2><i class="dot bio"></i>DNS&#160;RESOLUTIONS</h2><span class="panel-tag" id="dns-count">0</span></div>
+        <div class="hbody" id="dns-list"></div>
+      </section>
+      <section class="panel glass hcard" data-panel="sec">
+        <div class="panel-head"><h2><i class="dot threat"></i>SECURITY&#160;EVENTS</h2><span class="panel-tag" id="sec-count">0</span></div>
+        <div class="hbody" id="sec-list"></div>
+      </section>
+      <section class="panel glass hcard" data-panel="attck">
+        <div class="panel-head"><h2><i class="dot quantum"></i>ATT&amp;CK&#160;COVERAGE</h2><span class="panel-tag" id="attck-count">0</span></div>
+        <div class="hbody" id="attck-body"><div class="hrow muted">no adversary techniques observed yet</div></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- ---------------- BOTTOM STATUS RAIL ---------------- -->
+  <footer class="statusbar glass">
+    <div class="status-left">
+      <span class="stat" id="st-blocked"><b>0</b> BLOCKED</span>
+      <span class="stat" id="st-attackers"><b>0</b> ATTACKERS</span>
+      <span class="stat" id="st-mutations"><b>0</b> MUTATIONS</span>
+      <span class="stat" id="st-predictions"><b>0</b> PREDICTIONS</span>
+    </div>
+    <div class="ticker" id="ticker"><div class="ticker-track" id="ticker-track"></div></div>
+    <div class="status-right">
+      <span class="dna-collapse" id="quantum-state">&#8739;&#968;&#10217; SUPERPOSITION</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================= -->
+<!--  FLOATING LAYERS                                               -->
+<!-- ============================================================= -->
+<div id="alerts" class="alerts"></div>
+<div id="settings-drawer" class="drawer" hidden></div>
+<div id="cursor-glow" class="cursor-glow"></div>
+
+<!-- ============================================================= -->
+<!--  SCRIPTS — classic scripts (file:// safe, load order matters)  -->
+<!-- ============================================================= -->
+<script src="js/util.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/dna.js"></script>
+<script src="js/neural.js"></script>
+<script src="js/precog.js"></script>
+<script src="js/maze.js"></script>
+<script src="js/evolution.js"></script>
+<script src="js/hive.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/live.js"></script>
+<script src="js/inspector.js"></script>
+<script src="js/host.js"></script>
+<script src="js/defense.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

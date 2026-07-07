@@ -1,0 +1,27 @@
+{
+  "system": {
+    "name": "BIOSENTINEL X",
+    "version": "1.0.0",
+    "codename": "Living Cyber-Immune System",
+    "core_location": { "city": "New Delhi", "country": "India", "code": "IN", "lat": 28.6, "lng": 77.2 }
+  },
+  "defaults": {
+    "mode": "sim",
+    "intensity": 5,
+    "ws_port": 8765,
+    "consciousness_level": 4
+  },
+  "thresholds": {
+    "trust_threshold": 0.3,
+    "isolate_threshold": 0.1,
+    "rapid_packet_per_min": 100,
+    "mutation_similarity": 0.70,
+    "new_strain_similarity": 0.30,
+    "instant_block_danger": 8
+  },
+  "consciousness_levels": ["DORMANT", "REACTIVE", "PREDICTIVE", "INTENTIONAL", "SELF_AWARE"],
+  "quantum": {
+    "states": ["SAFE", "MALICIOUS", "MUTATION"],
+    "collapse_rule": "highest_probability_wins"
+  }
+}

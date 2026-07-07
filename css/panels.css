@@ -1,0 +1,156 @@
+/* ===================================================================
+   BIOSENTINEL X — panels.css
+   Host Introspection deck + universal Inspector overlay + host-vitals
+   bars. Layered on top of layout.css; reuses the same design tokens.
+   =================================================================== */
+
+/* main stage = the 3-column grid above a full-width host deck */
+.stage { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); }
+.stage > .grid { flex: 1 1 auto; min-height: 0; }
+
+/* ------------------------------------------------------------------ */
+/*  HOST INTROSPECTION DECK                                            */
+/* ------------------------------------------------------------------ */
+.hostdeck {
+  flex: 0 0 auto;
+  /* scales with viewport height: short laptops get a compact deck, tall
+     monitors a roomy one — the grid above always keeps its space */
+  height: clamp(148px, 21vh, 208px);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.hcard {
+  display: flex; flex-direction: column; min-height: 0;
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.hcard .panel-head { flex: 0 0 auto; }
+.hbody {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  padding: 6px 8px; display: flex; flex-direction: column; gap: 4px;
+}
+.hrow {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 5px 8px; border-radius: 7px;
+  border: 1px solid transparent;
+  background: rgba(255,255,255,.025);
+  cursor: pointer; transition: background .15s, border-color .15s, transform .15s;
+}
+.hrow:hover { background: rgba(0,229,255,.08); border-color: rgba(0,229,255,.25); transform: translateX(2px); }
+.hr-main { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-hi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hr-sub  { font-family: var(--font-mono); font-size: 8.5px; color: var(--text-mute); letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hrow.bad  { background: rgba(255,43,94,.10); border-color: rgba(255,43,94,.3); }
+.hrow.bad .hr-main { color: var(--threat); }
+.hrow.warn { background: rgba(255,176,32,.08); border-color: rgba(255,176,32,.26); }
+.hrow.warn .hr-main { color: var(--amber); }
+.hrow.muted { cursor: default; background: none; border-color: transparent;
+  color: var(--text-mute); font: italic 9.5px var(--font-mono); padding-top: 8px; }
+.hrow.muted:hover { background: none; transform: none; border-color: transparent; }
+
+.panel-tag.bad { color: var(--threat) !important; text-shadow: var(--glow-threat); }
+
+/* ------------------------------------------------------------------ */
+/*  DEFENSE POSTURE gauge + ATT&CK coverage rows                       */
+/* ------------------------------------------------------------------ */
+.posture-gauge {
+  position: relative; width: 68px; height: 68px; border-radius: 50%;
+  margin: 2px auto 3px; display: grid; place-items: center; flex: 0 0 auto;
+}
+.posture-gauge .pg-inner {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: var(--panel-solid, #0a1019);
+  display: grid; place-items: center; align-content: center;
+  box-shadow: inset 0 0 10px rgba(0,0,0,.55);
+}
+.pg-inner b { font-family: var(--font-mono); font-size: 18px; line-height: 1; }
+.pg-inner span { font-family: var(--font-mono); font-size: 6px; letter-spacing: .1em; color: var(--text-mute); margin-top: 2px; }
+.posture-sum { display: flex; justify-content: center; gap: 12px; font-family: var(--font-mono); font-size: 9px; margin-bottom: 4px; flex: 0 0 auto; }
+.posture-sum .ps-ok  { color: var(--bio); }
+.posture-sum .ps-bad { color: var(--threat); }
+
+.arow {
+  position: relative; overflow: hidden;
+  padding: 5px 8px; border-radius: 7px;
+  border: 1px solid rgba(255,255,255,.06);
+  background: rgba(255,255,255,.025);
+  cursor: pointer; transition: border-color .15s, transform .15s;
+}
+.arow:hover { border-color: rgba(0,229,255,.3); transform: translateX(2px); }
+.a-heat { position: absolute; left: 0; top: 0; bottom: 0; z-index: 0;
+  background: linear-gradient(90deg, rgba(0,229,255,.18), rgba(177,75,255,.10)); }
+.arow > div { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
+.a-id   { font-family: var(--font-mono); font-size: 10px; color: var(--quantum); font-weight: 600; }
+.a-name { font-family: var(--font-mono); font-size: 9px; color: var(--text-hi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a-tac  { font-family: var(--font-mono); font-size: 8px; color: var(--text-mute); letter-spacing: .04em; }
+.a-cnt  { font-family: var(--font-mono); font-size: 8.5px; color: var(--amber); }
+
+/* ------------------------------------------------------------------ */
+/*  UNIVERSAL INSPECTOR                                                */
+/* ------------------------------------------------------------------ */
+.inspector { position: fixed; inset: 0; z-index: 900; }
+.insp-backdrop {
+  position: absolute; inset: 0; background: rgba(2,4,9,.55);
+  backdrop-filter: blur(2px); opacity: 0; transition: opacity .28s var(--ease);
+}
+.inspector.open .insp-backdrop { opacity: 1; }
+.insp-panel {
+  position: absolute; top: 0; right: 0; height: 100%;
+  width: 440px; max-width: 92vw;
+  display: flex; flex-direction: column;
+  border-radius: var(--r) 0 0 var(--r);
+  transform: translateX(102%); transition: transform .3s var(--spring);
+  box-shadow: -20px 0 60px rgba(0,0,0,.5);
+}
+.inspector.open .insp-panel { transform: none; }
+.insp-head {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 18px; border-bottom: 1px solid var(--line);
+}
+.insp-head h3 {
+  font-size: 12px; letter-spacing: .14em; color: var(--quantum);
+  text-shadow: var(--glow-quantum); word-break: break-all; padding-right: 10px;
+}
+.insp-body { flex: 1 1 auto; overflow-y: auto; padding: 12px 18px; display: flex; flex-direction: column; gap: 9px; }
+.insp-row { display: flex; flex-direction: column; gap: 2px; }
+.insp-k { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .2em; color: var(--text-mute); text-transform: uppercase; }
+.insp-v { font-family: var(--font-mono); font-size: 12px; color: var(--text-hi); line-height: 1.45; word-break: break-word; }
+.insp-v.bad { color: var(--threat); }
+.insp-v.ok  { color: var(--bio); }
+.insp-empty { color: var(--text-mute); font-size: 11px; font-family: var(--font-mono); }
+.insp-actions { flex: 0 0 auto; display: flex; gap: 8px; padding: 14px 18px; border-top: 1px solid var(--line); }
+.insp-btn {
+  flex: 1; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em;
+  padding: 10px; border-radius: 8px; border: 1px solid var(--line);
+  color: var(--text-dim); transition: all .2s; cursor: pointer;
+}
+.insp-btn:hover { color: var(--quantum); border-color: var(--quantum); box-shadow: var(--glow-quantum); }
+.insp-btn.danger:hover { color: var(--threat); border-color: var(--threat); box-shadow: var(--glow-threat); }
+
+/* ------------------------------------------------------------------ */
+/*  HOST VITALS bars (CPU / RAM) added to the organism vitals panel    */
+/* ------------------------------------------------------------------ */
+.vbar-track i.c-amber { background: linear-gradient(90deg,#f93,#fb0); box-shadow: var(--glow-amber); }
+.vbar-track i.c-plasma{ background: linear-gradient(90deg,#a4f,#b14bff); box-shadow: var(--glow-plasma); }
+.vbar label b { float: right; color: var(--text-dim); font-weight: 600; }
+
+/* topbar export button glyph */
+#btn-export svg { width: 18px; height: 18px; }
+
+/* ------------------------------------------------------------------ */
+/*  RESPONSIVE                                                         */
+/* ------------------------------------------------------------------ */
+@media (max-width: 1280px) {
+  /* below the 6-across target, scroll the whole stage so the deck never crowds the grid */
+  .stage { overflow-y: auto; overflow-x: hidden; }
+  /* flex:0 0 auto — in scroll mode the grid must take its full content height;
+     if it could shrink it would collapse to min-height and its panels would
+     spill over the host deck below */
+  .stage > .grid { flex: 0 0 auto; overflow: visible; min-height: 560px; }
+  .hostdeck { grid-template-columns: repeat(3, minmax(0, 1fr)); height: auto; }
+  /* FIXED height (not min-height): auto grid rows otherwise stretch to the
+     full content of long lists (DNS/persistence) instead of scrolling inside */
+  .hcard { height: 210px; min-height: 0; }
+}
+@media (max-width: 900px) { .hostdeck { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .hostdeck { grid-template-columns: minmax(0, 1fr); } }

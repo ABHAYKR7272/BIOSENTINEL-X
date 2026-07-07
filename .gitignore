@@ -1,0 +1,27 @@
+# Build artifacts — built from source via build.bat / build.sh / CI, not committed
+build/
+*.class
+biosentinel-x.jar
+sources.txt
+
+# Runtime data the engine writes (immune memory, incident logs, HTML reports)
+bsx-data/
+data/logs/
+
+# Legacy C++ artifacts
+*.exe
+*.o
+*.obj
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.log
+.idea/
+.vscode/
+__pycache__/
+
+# Personal study notes — not part of the project, never uploaded
+ABHAY-NOTE/

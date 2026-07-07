@@ -1,0 +1,17 @@
+{
+  "_comment": "Simulated global BIOSENTINEL X hive nodes. The core (IN) is the local instance; allies receive immunity via epidemic propagation.",
+  "core": { "node_id": "BSX-CORE-IN", "city": "New Delhi", "country": "India", "code": "IN", "lat": 28.6, "lng": 77.2, "is_core": true },
+  "allies": [
+    { "node_id": "BSX-NL-01", "city": "Amsterdam",    "country": "Netherlands",  "code": "NL", "lat": 52.4,  "lng": 4.9,   "is_online": true },
+    { "node_id": "BSX-GB-01", "city": "London",       "country": "UK",           "code": "GB", "lat": 51.5,  "lng": -0.1,  "is_online": true },
+    { "node_id": "BSX-US-01", "city": "New York",     "country": "USA",          "code": "US", "lat": 40.7,  "lng": -74.0, "is_online": true },
+    { "node_id": "BSX-SG-01", "city": "Singapore",    "country": "Singapore",    "code": "SG", "lat": 1.35,  "lng": 103.8, "is_online": true },
+    { "node_id": "BSX-JP-01", "city": "Tokyo",        "country": "Japan",        "code": "JP", "lat": 35.7,  "lng": 139.7, "is_online": true },
+    { "node_id": "BSX-AU-01", "city": "Sydney",       "country": "Australia",    "code": "AU", "lat": -33.9, "lng": 151.2, "is_online": true },
+    { "node_id": "BSX-NG-01", "city": "Lagos",        "country": "Nigeria",      "code": "NG", "lat": 6.5,   "lng": 3.4,   "is_online": true }
+  ],
+  "known_threat_origins": [
+    "Russia", "China", "North Korea", "Iran", "Ukraine", "Vietnam",
+    "Indonesia", "Romania", "Brazil", "South Africa"
+  ]
+}
