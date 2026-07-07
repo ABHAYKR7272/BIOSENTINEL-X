@@ -8,11 +8,6 @@ sources.txt
 bsx-data/
 data/logs/
 
-# Legacy C++ artifacts
-*.exe
-*.o
-*.obj
-
 # OS / editor cruft
 .DS_Store
 Thumbs.db

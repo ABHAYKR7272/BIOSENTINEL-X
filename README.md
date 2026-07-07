@@ -165,7 +165,6 @@ src/main/java/com/biosentinel/
   server/    WebSocketServer (RFC 6455 + static HTTP, from scratch)
 
 index.html · css/ · js/      the dashboard (vanilla JS + Canvas)
-legacy/cpp-backend/          the original C++ implementation (archived)
 ```
 
 ---
@@ -200,12 +199,6 @@ BIOSENTINEL X is a **defensive, read-only** monitor of the machine it runs on �
 high, unprivileged decoy ports and never exposes anything real. Active responses are opt-in and conservative:
 process termination targets a single PID you click; firewall blocking requires `--enforce` (and admin) and refuses
 private/LAN addresses. Persistent data stays local in `bsx-data/`.
-
-## 🗄️ Legacy
-
-The project began as a from-scratch C++ backend (header-only, all data structures hand-built). That code is
-preserved under [`legacy/cpp-backend/`](legacy/cpp-backend/) for reference; the Java implementation above is the
-current, supported one.
 
 ## 📜 License
 

@@ -11,12 +11,5 @@
     `setx PATH "$env:LOCALAPPDATA\Programs\biosentinel-jdk\jdk-21.0.11+10\bin;$env:PATH"`
 - **To uninstall:** delete the folder `%LOCALAPPDATA%\Programs\biosentinel-jdk`.
 
-## MinGW-w64 GCC (C++ compiler) — only needed for the LEGACY C++ backend
-- **Package:** `BrechtSanders.WinLibs.POSIX.UCRT` — WinLibs MinGW-w64, GCC 16.1.0.
-- **Installed via:** `winget install -e --id BrechtSanders.WinLibs.POSIX.UCRT --scope user` (per-user, no admin).
-- **Location:** `%LOCALAPPDATA%\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_*\mingw64\bin`
-- **To uninstall:** `winget uninstall --id BrechtSanders.WinLibs.POSIX.UCRT`
-- The C++ sources now live in `legacy/cpp-backend/` and are no longer the primary implementation.
-
 ## Not installed (already present on the machine)
 - `winget`, `choco` (Chocolatey), `python` (3.14), `curl` — all pre-existing, untouched.
